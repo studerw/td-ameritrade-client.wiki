@@ -4,10 +4,10 @@
 
 ### Client Properties
 
-* tda.token.refresh (Required) - the refresh token for TDA OAuth. See [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps) to create it.
-* tda.client_id (Required) - Your TDA Client ID which is created when you register your app with TDA. See [Getting Started](https://developer.tdameritrade.com/content/getting-started). 
-* tda.url (Optional) - URL root of the API which defaults to [https://apis.tdameritrade.com/v1](https://apis.tdameritrade.com/v1).
-* tda.debug.bytes.length (Optional) - How many bytes does the logging interceptor debug to output? -1 is unlimited and is the default. 
+* `tda.token.refresh` (Required) - the refresh token for TDA OAuth. See [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps) to create it.
+* `tda.client_id` (Required) - Your TDA Client ID which is created when you register your app with TDA. See [Getting Started](https://developer.tdameritrade.com/content/getting-started). 
+* `tda.url` (Optional) - URL root of the API which defaults to [https://apis.tdameritrade.com/v1](https://apis.tdameritrade.com/v1).
+* `tda.debug.bytes.length` (Optional) - How many bytes does the logging interceptor debug to output? -1 is unlimited and is the default. 
 
 ### Using a Properties File and Default Constructor
 Drop a file named in the root of your classpath named _tda-api.properties_. With a default Maven project, the location is _src/main/resources_. Then instantiate a client using the default constructor:
