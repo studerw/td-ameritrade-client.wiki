@@ -144,3 +144,14 @@ cusips.forEach(cusip -> {
   assertThat(instrument.getAssetType()).isEqualTo(AssetType.BOND);
   assertThat(instrument.getBondPrice()).isNotNull();
 });
+
+## Get Full Fundamentals on an Instrument
+```java
+final FullInstrument instrument = httpTdaClient.getFundamentalData("msft");
+assertThat(instrument.getAssetType()).isEqualTo(AssetType.EQUITY);
+assertThat(instrument.getSymbol()).isEqualTo("MSFT");
+assertThat(instrument.getExchange()).isEqualTo("NASDAQ");
+Fundamental fundamental = instrument.getFundamental();
+assertThat(fundamental.getMarketCapFloat()).isGreaterThan(new BigDecimal("1"));
+assertThat(fundamental.getDividendDate()).isNotEmpty();
+```
