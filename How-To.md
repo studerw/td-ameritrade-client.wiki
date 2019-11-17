@@ -25,6 +25,14 @@ TdaClient tdaClient = new HttpTdaClient(props);
 ```
 
 ## Fetch Market Quotes:
+```java
+Quote quote = client.fetchQuotes("MSFT");
+EquityQuote equityQuote = (EquityQuote)quote;
+System.out.println("Current price of MSFT: " + equityQuote.getAskPrice());
+```
+Fetch a single quote:
+
+
 The TDA api allows fetching quotes for equities, mutual funds, futures, options, etc. The _TdaClient_ always returns one or more [Quote](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/quote/Quote.html) objects which can then be cast to the actual class based on the underlying [AssetType](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/AssetType.html). For example:
 
 ```java
@@ -38,3 +46,101 @@ assertThat(quotes.get(3)).isInstanceOf(IndexQuote.class);
 assertThat(quotes.get(4)).isInstanceOf(OptionQuote.class);
 assertThat(quotes.get(5)).isInstanceOf(EtfQuote.class);
 ```
+
+## Get Price History 
+
+Get a price history for a single security using default parameters which is something like a single quote for every minute of the last ten days:
+```java
+PriceHistory priceHistory = client.priceHistory("GOOG");
+```
+
+Use a [PriceHistoryReq.Builder](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/history/PriceHistReq.Builder.html). For example, get history for _VGIAX_
+for the last week, for every one minute. 
+```java
+PriceHistReq request = Builder.priceHistReq()
+        .withSymbol("VGIAX")
+        .withStartDate(System.currentTimeMillis() - (1000 * 60 * 60 * 24 * 7))
+        .withFrequencyType(FrequencyType.minute)
+        .withFrequency(1)
+        .build();
+
+PriceHistory priceHistory = client.priceHistory(request);
+```
+
+## Get Account Information
+```java
+final List<SecuritiesAccount> accounts = client.getAccounts(true, true);
+```
+
+## Trade 
+
+### Make an Order
+
+#### Create the Order Object
+There are so many types of orders that can be placed, the [Order](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/account/Order.html) is overkill for simple equity trades.
+
+```java
+Order order = new Order();
+order.setOrderType(OrderType.MARKET);
+order.setSession(Session.NORMAL);
+order.setDuration(Duration.DAY);
+order.setOrderStrategyType(OrderStrategyType.SINGLE);
+
+OrderLegCollection olc = new OrderLegCollection();
+olc.setInstruction(Instruction.BUY);
+olc.setQuantity(new BigDecimal("15.0"));
+order.getOrderLegCollection().add(olc);
+
+Instrument instrument = new EquityInstrument();
+instrument.setSymbol("MSFT");
+olc.setInstrument(instrument);
+```
+Once the order is created, place it with the client:
+
+```java
+client.placeOrder("<account_id">, order);
+```
+
+### Cancel an Order
+```java
+client.cancelOrder("<account_id">, <order_id>);
+```
+
+### Fetch Order(s)
+Fetch a specific order by ID under a specific account.
+```java
+Order order = client.fetchOrder("<account_id">, <order_id>);
+```
+
+### Fetch all Orders, including cancelled, under all your accounts:
+```java
+List<Order> client.fetchOrders();
+```
+
+### Fetch Orders using criteria:
+Last 10 days:
+```java
+OrderRequest req = new OrderRequest(ZonedDateTime.now().minusDays(10), ZonedDateTime.now());
+List<Order> client.fetchOrders(orderRequest);
+```
+
+## Symbol Lookup
+Lookup all symbols using a regex:
+```java
+Query query = new Query("ms.*", QueryType.SYMBOL_REGEX);
+final List<Instrument> instruments = httpTdaClient.queryInstruments(query);
+```
+Lookup all instruments (equities, forex, bonds, options, etc.) by description regex:
+```java
+Query query = new Query("bank", QueryType.DESCRIPTION_SEARCH);
+List<Instrument> instruments = httpTdaClient.queryInstruments(query);
+```
+
+Lookup a bond by explicit CUSIP:
+```java
+List<String> cusips = Arrays.asList("70153RJT6", "33616CGC8", "06405VDP1", "61690UNX4");
+cusips.forEach(cusip -> {
+  Instrument instrument = client.getBond(cusip);
+  assertThat(instrument.getAssetType()).isEqualTo(AssetType.BOND);
+  assertThat(instrument.getBondPrice()).isNotNull();
+});
