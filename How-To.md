@@ -144,6 +144,7 @@ cusips.forEach(cusip -> {
   assertThat(instrument.getAssetType()).isEqualTo(AssetType.BOND);
   assertThat(instrument.getBondPrice()).isNotNull();
 });
+```
 
 ## Get Full Fundamentals on an Instrument
 ```java
