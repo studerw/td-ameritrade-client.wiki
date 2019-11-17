@@ -30,8 +30,6 @@ Quote quote = client.fetchQuotes("MSFT");
 EquityQuote equityQuote = (EquityQuote)quote;
 System.out.println("Current price of MSFT: " + equityQuote.getAskPrice());
 ```
-Fetch a single quote:
-
 
 The TDA api allows fetching quotes for equities, mutual funds, futures, options, etc. The _TdaClient_ always returns one or more [Quote](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/quote/Quote.html) objects which can then be cast to the actual class based on the underlying [AssetType](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/AssetType.html). For example:
 
