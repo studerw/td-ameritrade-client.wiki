@@ -12,7 +12,7 @@
 ### Using a Properties File and Default Constructor
 Drop a file named in the root of your classpath named _tda-api.properties_. With a default Maven project, the location is _src/main/resources_. Then instantiate a client using the default constructor:
 ```java
-TdaClient client = new HttpTdaClient();`
+TdaClient client = new HttpTdaClient();
 ```
 
 ### Setting the Properties in Constructor:
@@ -96,18 +96,18 @@ olc.setInstrument(instrument);
 Once the order is created, place it with the client:
 
 ```java
-client.placeOrder("<account_id">, order);
+client.placeOrder("<account_id>", order);
 ```
 
 ### Cancel an Order
 ```java
-client.cancelOrder("<account_id">, <order_id>);
+client.cancelOrder("<account_id>", "<order_id>);
 ```
 
 ### Fetch Order(s)
 Fetch a specific order by ID under a specific account.
 ```java
-Order order = client.fetchOrder("<account_id">, <order_id>);
+Order order = client.fetchOrder("<account_id">, "<order_id>");
 ```
 
 ### Fetch all Orders, including cancelled, under all your accounts:
