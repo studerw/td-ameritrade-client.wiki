@@ -101,13 +101,13 @@ client.placeOrder("<account_id>", order);
 
 ### Cancel an Order
 ```java
-client.cancelOrder("<account_id>", "<order_id>);
+client.cancelOrder("<account_id>", "<order_id>");
 ```
 
 ### Fetch Order(s)
 Fetch a specific order by ID under a specific account.
 ```java
-Order order = client.fetchOrder("<account_id">, "<order_id>");
+Order order = client.fetchOrder("<account_id>", "<order_id>");
 ```
 
 ### Fetch all Orders, including cancelled, under all your accounts:
