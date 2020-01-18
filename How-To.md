@@ -161,6 +161,8 @@ assertThat(fundamental.getDividendDate()).isNotEmpty();
 Retrieve mover information by index symbol, direction type and change. By
 default, it will receive the top / bottom ten equities of the day.
 
+```java
 MoversReq moversReq = new MoversReq(Index.NASDAQ, Direction.down, Change.VALUE);
 final List<Mover> movers = tdaClient.fetchMovers(moversReq);
 movers.forEach(m -> System.out.println(m.toString());
+```
