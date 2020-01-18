@@ -77,6 +77,8 @@ final List<SecuritiesAccount> accounts = client.getAccounts(true, true);
 #### Create the Order Object
 There are so many types of orders that can be placed, the [Order](http://td-ameritrade-client.studerw.com.s3-website-us-east-1.amazonaws.com/com/studerw/tda/model/account/Order.html) is overkill for simple equity trades.
 
+TDA put up some more examples on their [developer site](https://developer.tdameritrade.com/content/place-order-samples).
+
 ```java
 Order order = new Order();
 order.setOrderType(OrderType.MARKET);
