@@ -157,7 +157,7 @@ assertThat(fundamental.getMarketCapFloat()).isGreaterThan(new BigDecimal("1"));
 assertThat(fundamental.getDividendDate()).isNotEmpty();
 ```
 
-## Market Movers
+## Fetch Market Movers
 Retrieve mover information by index symbol, direction type and change. By
 default, it will receive the top / bottom ten equities of the day.
 
@@ -167,7 +167,7 @@ final List<Mover> movers = tdaClient.fetchMovers(moversReq);
 movers.forEach(m -> System.out.println(m.toString());
 ```
 
-## Option Chains
+## Lookup Option Chains
 Look up an option chain. TDA response is somewhat verbose.
 This eventually gets the PUT for MSFT expiring on 2020-01-10 @ $135 strike price.
 
