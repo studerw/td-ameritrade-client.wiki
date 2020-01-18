@@ -128,12 +128,12 @@ List<Order> client.fetchOrders(orderRequest);
 Lookup all symbols using a regex:
 ```java
 Query query = new Query("ms.*", QueryType.SYMBOL_REGEX);
-final List<Instrument> instruments = httpTdaClient.queryInstruments(query);
+final List<Instrument> instruments =tdaClient.queryInstruments(query);
 ```
 Lookup all instruments (equities, forex, bonds, options, etc.) by description regex:
 ```java
 Query query = new Query("bank", QueryType.DESCRIPTION_SEARCH);
-List<Instrument> instruments = httpTdaClient.queryInstruments(query);
+List<Instrument> instruments = tdaClient.queryInstruments(query);
 ```
 
 Lookup a bond by explicit CUSIP:
@@ -148,7 +148,7 @@ cusips.forEach(cusip -> {
 
 ## Get Full Fundamentals on an Instrument
 ```java
-final FullInstrument instrument = httpTdaClient.getFundamentalData("msft");
+final FullInstrument instrument = tdaClient.getFundamentalData("msft");
 assertThat(instrument.getAssetType()).isEqualTo(AssetType.EQUITY);
 assertThat(instrument.getSymbol()).isEqualTo("MSFT");
 assertThat(instrument.getExchange()).isEqualTo("NASDAQ");
@@ -156,3 +156,11 @@ Fundamental fundamental = instrument.getFundamental();
 assertThat(fundamental.getMarketCapFloat()).isGreaterThan(new BigDecimal("1"));
 assertThat(fundamental.getDividendDate()).isNotEmpty();
 ```
+
+## Market Movers
+Retrieve mover information by index symbol, direction type and change. By
+default, it will receive the top / bottom ten equities of the day.
+
+MoversReq moversReq = new MoversReq(Index.NASDAQ, Direction.down, Change.VALUE);
+final List<Mover> movers = tdaClient.fetchMovers(moversReq);
+movers.forEach(m -> System.out.println(m.toString());
