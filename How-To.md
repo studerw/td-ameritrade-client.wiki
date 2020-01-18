@@ -166,3 +166,16 @@ MoversReq moversReq = new MoversReq(Index.NASDAQ, Direction.down, Change.VALUE);
 final List<Mover> movers = tdaClient.fetchMovers(moversReq);
 movers.forEach(m -> System.out.println(m.toString());
 ```
+
+## Option Chains
+Look up an option chain
+
+```java
+OptionChain optionChain = tdaClient.getOptionChain("MSFT");
+Map<String, Map<BigDecimal, List<Option>>> putExpDateMap = optionChain.getPutExpDateMap();
+
+Map<BigDecimal, List<Option>> bigDecimalListMap = putExpDateMap.get("2020-01-10:42");
+
+Option option = bigDecimalListMap.get(new BigDecimal("135.0")).get(0);
+System.out.println("Bid Price: " + option.getBidPrice());
+```
