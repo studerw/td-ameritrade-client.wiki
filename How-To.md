@@ -168,7 +168,8 @@ movers.forEach(m -> System.out.println(m.toString());
 ```
 
 ## Option Chains
-Look up an option chain
+Look up an option chain. TDA response is somewhat verbose.
+This eventually gets the PUT for MSFT expiring on 2020-01-10 @ $135 strike price.
 
 ```java
 OptionChain optionChain = tdaClient.getOptionChain("MSFT");
@@ -177,5 +178,12 @@ Map<String, Map<BigDecimal, List<Option>>> putExpDateMap = optionChain.getPutExp
 Map<BigDecimal, List<Option>> bigDecimalListMap = putExpDateMap.get("2020-01-10:42");
 
 Option option = bigDecimalListMap.get(new BigDecimal("135.0")).get(0);
+
 System.out.println("Bid Price: " + option.getBidPrice());
+
+//MSFT Jan 10 2020 135 Put (Weekly)
+System.out.println("Description: " + option.getDescription());
+
+//MSFT_011020P135
+System.out.println("TDA Symbol: " + option.getSymbol());
 ```
