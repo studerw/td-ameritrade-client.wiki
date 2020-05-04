@@ -18,8 +18,8 @@ TdaClient client = new HttpTdaClient();
 ### Setting the Properties in Constructor:
 ```java
 Properties props = new Properties();
-props.set("tda.client_id", "...");
-props.set("tda.token.refresh", "...")
+props.setProperty("tda.client_id", "...");
+props.setProperty("tda.token.refresh", "...");
 
 TdaClient tdaClient = new HttpTdaClient(props);
 ```
