@@ -10,7 +10,7 @@
 * `tda.debug.bytes.length` (Optional) - How many bytes does the logging interceptor debug to output? -1 is unlimited and is the default. 
 
 ### Using a Properties File and Default Constructor
-Drop a file named in the root of your classpath named _tda-api.properties_. With a default Maven project, the location is _src/main/resources_. Then instantiate a client using the default constructor:
+Drop a file into the root of your classpath named _tda-api.properties_. With a default Maven project, the location is _src/main/resources_. Then instantiate a client using the default constructor:
 ```java
 TdaClient client = new HttpTdaClient();
 ```
