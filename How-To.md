@@ -6,7 +6,7 @@
 
 * `tda.token.refresh` (Required) - the refresh token for TDA OAuth. See [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps) to create it.
 * `tda.client_id` (Required) - Your TDA Client ID which is created when you register your app with TDA. See [Getting Started](https://developer.tdameritrade.com/content/getting-started). 
-* `tda.url` (Optional) - URL root of the API which defaults to [https://apis.tdameritrade.com/v1](https://apis.tdameritrade.com/v1).
+* `tda.url` (Optional) - URL root of the API which defaults to [https://api.tdameritrade.com/v1](https://apis.tdameritrade.com/v1).
 * `tda.debug.bytes.length` (Optional) - How many bytes does the logging interceptor debug to output? -1 is unlimited and is the default. 
 
 ### Using a Properties File and Default Constructor
