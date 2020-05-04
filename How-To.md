@@ -26,7 +26,7 @@ TdaClient tdaClient = new HttpTdaClient(props);
 
 ## Fetch Market Quotes:
 ```java
-Quote quote = client.fetchQuotes("MSFT");
+Quote quote = client.fetchQuote("MSFT");
 EquityQuote equityQuote = (EquityQuote)quote;
 System.out.println("Current price of MSFT: " + equityQuote.getAskPrice());
 ```
