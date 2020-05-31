@@ -32,7 +32,7 @@ You should verify that you do only have one account id, and if that's the case, 
 ```java
 List<SecuritiesAccount> accounts = client.getAccounts(false, false);
 if (accounts.size() > 1) {
-  throw new RuntimeException("I actually have multiple accounts. I need to figure out what's going on").
+  throw new RuntimeException("I actually have multiple accounts...").
 }
 
 String accountId = accounts.get(0).getAccountId();
@@ -171,13 +171,14 @@ Fundamental fundamental = instrument.getFundamental();
 assertThat(fundamental.getMarketCapFloat()).isGreaterThan(new BigDecimal("1"));
 assertThat(fundamental.getDividendDate()).isNotEmpty();
 ```
-## Fetch Transaction History
-Transaction can be anything from buying and selling equities, options, etc. to money market interest and mutual fund dividends.
+
+## Fetch Transactions
+
+Transactions can be anything from buying and selling equities, options, etc. to money market interest and mutual fund dividends.
 
 ```java
-// Get all the transaction as default from TDA
-TransactionRequest request = new TransactionRequest();
-final List<Transaction> transactions = clients.fetchTransactions(<account_id>, request);
+// Fetch transactions using default criteria from TDA
+List<Transaction> transactions = client.fetchTransactions(<account_id>, new TransactionRequest());
 transaction.forEach(t -> System.out.println(t.toString()); 
 ```
 Or you can build up a specific request based on dates and other criteria.
