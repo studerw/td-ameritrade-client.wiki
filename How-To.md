@@ -23,6 +23,21 @@ props.setProperty("tda.token.refresh", "...");
 
 TdaClient tdaClient = new HttpTdaClient(props);
 ```
+## Getting the Main Account Id
+It's possible to have multiple _accounts_ under a single login and thus OAuth credentials. Normally, though,
+small time investors will probably have a single account id. Many calls require this account id as a parameter.
+
+You should verify that you do only have one account id, and if that's the case, you can get it and store it with the following call:
+
+```java
+List<SecuritiesAccount> accounts = client.getAccounts(false, false);
+if (accounts.size() > 1) {
+  throw new RuntimeException("I actually have multiple accounts. I need to figure out what's going on").
+}
+
+String accountId = accounts.get(0).getAccountId();
+System.out.println("My account ID: " + accountId);
+```
 
 ## Fetch Market Quotes:
 ```java
@@ -155,6 +170,27 @@ assertThat(instrument.getExchange()).isEqualTo("NASDAQ");
 Fundamental fundamental = instrument.getFundamental();
 assertThat(fundamental.getMarketCapFloat()).isGreaterThan(new BigDecimal("1"));
 assertThat(fundamental.getDividendDate()).isNotEmpty();
+```
+## Fetch Transaction History
+Transaction can be anything from buying and selling equities, options, etc. to money market interest and mutual fund dividends.
+
+```java
+// Get all the transaction as default from TDA
+TransactionRequest request = new TransactionRequest();
+final List<Transaction> transactions = clients.fetchTransactions(<account_id>, request);
+transaction.forEach(t -> System.out.println(t.toString()); 
+```
+Or you can build up a specific request based on dates and other criteria.
+
+```java
+//Get Microsoft transactions for the last year
+TransactionRequest request = new TransactionRequest(
+  "MSFT",
+  LocalDate.now().minusYears(1),
+  LocalDate.now()
+);
+
+List<Transaction> transactions = client.fetchTransactions(<account_id>, request);
 ```
 
 ## Fetch Market Movers
