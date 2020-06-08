@@ -61,6 +61,7 @@ assertThat(quotes.get(5)).isInstanceOf(EtfQuote.class);
 ```
 
 ## Get Price History 
+There are some more [examples](https://developer.tdameritrade.com/content/price-history-samples) on the TDA site.
 
 Get a price history for a single security using default parameters which is something like a single quote for every minute of the last ten days:
 ```java
