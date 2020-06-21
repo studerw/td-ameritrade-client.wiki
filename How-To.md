@@ -225,3 +225,19 @@ System.out.println("Description: " + option.getDescription());
 //MSFT_011020P135
 System.out.println("TDA Symbol: " + option.getSymbol());
 ```
+
+## Get User Account Preferences
+User Preferences include things like default equity order types, duration, etc.
+
+```java
+Preferences prefs = tdaClient.getPreferences();
+System.out.println("My User Preferences: " + prefs.toString());
+```
+
+## Get User Principals
+This is used for streaming and includes settings such as primary account id, login info, token and authentication codes and expiration times, delayed quotes, professional status, etc.
+
+```java
+UserPrincipals userPrincipals = httpTdaClient.getUserPrincipals();
+System.out.println("My User Principals: " + userPrincipals.toString());
+```
