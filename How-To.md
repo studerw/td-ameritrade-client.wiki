@@ -21,7 +21,7 @@ Properties props = new Properties();
 props.setProperty("tda.client_id", "...");
 props.setProperty("tda.token.refresh", "...");
 
-TdaClient tdaClient = new HttpTdaClient(props);
+TdaClient client = new HttpTdaClient(props);
 ```
 ## Getting the Main Account Id
 It's possible to have multiple _accounts_ under a single login and thus OAuth credentials. Normally, though,
@@ -144,12 +144,12 @@ List<Order> client.fetchOrders(orderRequest);
 Lookup all symbols using a regex:
 ```java
 Query query = new Query("ms.*", QueryType.SYMBOL_REGEX);
-final List<Instrument> instruments =tdaClient.queryInstruments(query);
+final List<Instrument> instruments =client.queryInstruments(query);
 ```
 Lookup all instruments (equities, forex, bonds, options, etc.) by description regex:
 ```java
 Query query = new Query("bank", QueryType.DESCRIPTION_SEARCH);
-List<Instrument> instruments = tdaClient.queryInstruments(query);
+List<Instrument> instruments = client.queryInstruments(query);
 ```
 
 Lookup a bond by explicit CUSIP:
@@ -164,7 +164,7 @@ cusips.forEach(cusip -> {
 
 ## Get Full Fundamentals on an Instrument
 ```java
-final FullInstrument instrument = tdaClient.getFundamentalData("msft");
+final FullInstrument instrument = client.getFundamentalData("msft");
 assertThat(instrument.getAssetType()).isEqualTo(AssetType.EQUITY);
 assertThat(instrument.getSymbol()).isEqualTo("MSFT");
 assertThat(instrument.getExchange()).isEqualTo("NASDAQ");
@@ -201,7 +201,7 @@ default, it will receive the top / bottom ten equities of the day.
 
 ```java
 MoversReq moversReq = new MoversReq(Index.NASDAQ, Direction.down, Change.VALUE);
-final List<Mover> movers = tdaClient.fetchMovers(moversReq);
+final List<Mover> movers = client.fetchMovers(moversReq);
 movers.forEach(m -> System.out.println(m.toString());
 ```
 
@@ -210,7 +210,7 @@ Look up an option chain. TDA response is somewhat verbose.
 This eventually gets the PUT for MSFT expiring on 2020-01-10 @ $135 strike price.
 
 ```java
-OptionChain optionChain = tdaClient.getOptionChain("MSFT");
+OptionChain optionChain = client.getOptionChain("MSFT");
 Map<String, Map<BigDecimal, List<Option>>> putExpDateMap = optionChain.getPutExpDateMap();
 
 Map<BigDecimal, List<Option>> bigDecimalListMap = putExpDateMap.get("2020-01-10:42");
@@ -230,7 +230,7 @@ System.out.println("TDA Symbol: " + option.getSymbol());
 User Preferences include things like default equity order types, duration, etc.
 
 ```java
-Preferences prefs = tdaClient.getPreferences();
+Preferences prefs = client.getPreferences();
 System.out.println("My User Preferences: " + prefs.toString());
 ```
 
@@ -238,6 +238,6 @@ System.out.println("My User Preferences: " + prefs.toString());
 This is used for streaming and includes settings such as primary account id, login info, token and authentication codes and expiration times, delayed quotes, professional status, etc.
 
 ```java
-UserPrincipals userPrincipals = httpTdaClient.getUserPrincipals();
+UserPrincipals userPrincipals = client.getUserPrincipals();
 System.out.println("My User Principals: " + userPrincipals.toString());
 ```
