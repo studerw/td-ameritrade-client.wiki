@@ -1,0 +1,35 @@
+The official directions are on TDA's developer site here:
+
+* [Getting Started](https://developer.tdameritrade.com/content/getting-started)
+* [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps)
+
+Others have found a random Redditor's directions easier to follow:
+
+* [Successful access to TD ameritrade API](https://www.reddit.com/r/algotrading/comments/914q22/successful_access_to_td_ameritrade_api/)
+
+My own directions that I've successfully used a few times use Docker and Curl:
+
+You need to have Docker running. Start a simple NGINX container on http localhost: `docker run --name mynginx1 -p 80:80 -d nginx`
+
+In your TDA Application settings, make sure your redirect URL is set to [http://127.0.0.1](http://127.0.0.1]. Notice that this is NOT https.
+
+You will have your client ID (sometimes referred to as _consumer key_) as something like: _DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C_
+When generating the client token, in the first and only first GET request, you have to append _@AMER.OAUTHAP_ to it. In every case
+I can see, e.g. the second POST request and when using the API itself, you do NOT use this _@AMER.OAUTHAP_ stuff. 
+
+
+1. 1st request - do in the browser. You will get taken to a TDA Login page where you type in your user name and password. If successful, it will do a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
+
+https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP
+
+Notice how we URL encoded the parameters? 
+
+2. 2nd request with NGINX running in Docker and after you've logged into. You need to use the _code_ you got in the previous redirect. Make sure it's URL encoded in the next post call using curl. 
+
+curl -X POST --header "Content-Type: application/x-www-form-urlencoded" -d "grant_type=authorization_code&refresh_token=&access_type=offline&code=<CODE>&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C&redirect_uri=http%3A%2F%2F127.0.0.1" "https://api.tdameritrade.com/v1/oauth2/token"
+
+This will redirect back to your NGINX server running on localhost, and will contain a refresh token that is good for 90 days.
+
+Note that in the second call, we did not append the _@AMER.OAUTHAP_ stuff to the client id (consumer key)? 
+
+Every time you run this process successfully and generate a new refresh token, your old refresh token(s) are invalidated. So you can't just keep creating multiple new ones and expect them to work. You will basically only have one token per app and redirect URL at a time (as far as I can tell).
