@@ -31,8 +31,10 @@ Notice how we URL encoded the parameters?
 
 `curl -X POST --header "Content-Type: application/x-www-form-urlencoded" -d "grant_type=authorization_code&refresh_token=&access_type=offline&code=<CODE>&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C&redirect_uri=http%3A%2F%2F127.0.0.1" "https://api.tdameritrade.com/v1/oauth2/token"`
 
-This will redirect back to your NGINX server running on localhost, and will contain a refresh token that is good for 90 days.
+Obviously replace the _<CODE>_ section above the url encoded _code_ parameter you got back in the first request. 
 
-Note that in the second call, we did not append the _@AMER.OAUTHAP_ stuff to the client id (consumer key)? 
+Note that in this call using Curl, we did not append _@AMER.OAUTHAP_ to the client id (consumer key)? I have no idea why TDA uses it sometimes but not always, but it definitely confuses a lot of developers.
+
+This will redirect back to your NGINX server running on localhost, and will contain a refresh token that is good for 90 days.
 
 Every time you run this process successfully and generate a new refresh token, your old refresh token(s) are invalidated. So you can't just keep creating multiple new ones and expect them to work. You will basically only have one token per app and redirect URL at a time (as far as I can tell).
