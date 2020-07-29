@@ -1,7 +1,5 @@
 The official directions are on TDA's developer site here:
 
-* [Getting Started](https://developer.tdameritrade.com/content/getting-started) - this is where you sign up and create a developer APP, redirect URL, etc. It's not too complicated, though you have to have a valid TDA trading account already set up and funded with some cash.
-
 * [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps) - this is confusing, especially the part where you generate yourself a valid OAuth _refresh token_ that is needed in order to use the Java Client API. 
 
 Others have found a random Redditor's directions easier to follow than the official TDA docs:
@@ -10,7 +8,7 @@ Others have found a random Redditor's directions easier to follow than the offic
 
 ## My Own Method
 
-My own directions that I've successfully used a few times use Docker and Curl:
+My own directions that I've successfully used a few times leverage Docker and Curl to make the process easier:
 
 You need to have Docker running. Start a simple NGINX container on http localhost: `docker run --name mynginx1 -p 80:80 -d nginx`
 
