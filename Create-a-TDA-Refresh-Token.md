@@ -24,7 +24,7 @@ I can see, e.g. the second POST request and when using the API itself, you do NO
 
  If successful, it will send a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
 
-[https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP](https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP)
+[https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP(https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP)
 
 Notice how we URL encoded the parameters? 
 
