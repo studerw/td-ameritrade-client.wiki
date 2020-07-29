@@ -24,7 +24,7 @@ I can see, e.g. the second POST request and when using the API itself, you do NO
 
  If successful, it will send a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
 
-[https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP(https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP)
+[https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP](https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP)
 
 Notice how we URL encoded the parameters? 
 
@@ -32,7 +32,7 @@ Notice how we URL encoded the parameters?
 
 `curl -X POST --header "Content-Type: application/x-www-form-urlencoded" -d "grant_type=authorization_code&refresh_token=&access_type=offline&code=<CODE>&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C&redirect_uri=http%3A%2F%2F127.0.0.1" "https://api.tdameritrade.com/v1/oauth2/token"`
 
-Obviously replace the _<CODE>_ section above the url encoded _code_ parameter you got back in the first request. 
+Obviously replace the _CODE_ section above with the url encoded _code_ parameter you got back in the first request. 
 
 Note that in this call using Curl, we did not append _@AMER.OAUTHAP_ to the client id (consumer key)? I have no idea why TDA uses it sometimes but not always, but it definitely confuses a lot of developers.
 
