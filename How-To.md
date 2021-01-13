@@ -241,3 +241,22 @@ This is used for streaming and includes settings such as primary account id, log
 UserPrincipals userPrincipals = client.getUserPrincipals();
 System.out.println("My User Principals: " + userPrincipals.toString());
 ```
+To Get extended attributes, use one or more `UserPrincipals.Field` parameters
+```java
+
+final UserPrincipals userPrincipals = httpTdaClient
+        .getUserPrincipals(
+            Field.streamerConnectionInfo,
+            Field.surrogateIds,
+            Field.streamerSubscriptionKeys,
+            Field.preferences
+        );
+
+assertThat(userPrincipals).isNotNull();
+assertThat(userPrincipals.getStreamerSubscriptionKeys()).isNotNull();
+assertThat(userPrincipals.getStreamerInfo()).isNotNull();
+assertThat(userPrincipals.getAccounts().get(0).getSurrogateIds()).isNotNull();
+assertThat(userPrincipals.getAccounts().get(0).getPreferences()).isNotNull();
+
+System.out.println("My User Principals: " + userPrincipals.toString());
+```
