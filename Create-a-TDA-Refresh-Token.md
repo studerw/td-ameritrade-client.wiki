@@ -31,7 +31,7 @@ Notice how we URL encoded the parameters?
 
 2. 2nd request with NGINX running in Docker and after you've logged into TDA. You need to use the _code_ you got in the previous redirect. Make sure it's URL encoded in the next post call using curl. 
 
-`curl -X POST --header "Content-Type: application/x-www-form-urlencoded" -d "grant_type=authorization_code&refresh_token=&access_type=offline&code=<CODE>&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C&redirect_uri=http%3A%2F%2F127.0.0.1" "https://api.tdameritrade.com/v1/oauth2/token"`
+`curl -X POST --header "Content-Type: application/x-www-form-urlencoded" -d "grant_type=authorization_code&refresh_token=&access_type=offline&code=<THE_CODE_FROM_PREVIOUS_CALL_HERE>&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C&redirect_uri=http%3A%2F%2F127.0.0.1" "https://api.tdameritrade.com/v1/oauth2/token"`
 
 Obviously replace the _CODE_ section above with the url encoded _code_ parameter you got back in the first request. 
 
