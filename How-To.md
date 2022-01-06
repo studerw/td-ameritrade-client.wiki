@@ -3,6 +3,7 @@
 ## Instantiate a Client
 
 ### Client Properties
+To create a client, there are two required properties (and a few optional ones that can be set). 
 
 * `tda.token.refresh` (Required) - the refresh token for TDA OAuth. See [Simple Auth for Local Apps](https://developer.tdameritrade.com/content/simple-auth-local-apps) to create it.
 * `tda.client_id` (Required) - Your TDA Client ID (sometimes referred to as _consumer key_ in TDA's docs) is created when you register your app with TDA. See [Getting Started](https://developer.tdameritrade.com/content/getting-started). Note, you shouldn't append _@AMER.OAUTHAP_ to the client id. It's only used when creating a refresh token.
@@ -23,6 +24,12 @@ props.setProperty("tda.token.refresh", "...");
 
 TdaClient client = new HttpTdaClient(props);
 ```
+
+**Note that you should not instantiate the HttpTdaClient more than once per context or app
+as each new instance will generate a new TDA OAuth token, and TDA will eventually blacklist or throttle your account.
+Be careful when using in Spring or other DI environments - ensure the instance is a Singleton. The client is thread safe so can be safely shared in multiple threads**
+
+
 ## Getting the Main Account Id
 It's possible to have multiple _accounts_ under a single login and thus OAuth credentials. Normally, though,
 small time investors will probably have a single account id. Many calls require this account id as a parameter.
