@@ -125,7 +125,7 @@ Once the order is created, place it with the client:
 client.placeOrder("<account_id>", order);
 ```
 
-If you've used the client successfully with more complex orders e.g. stops and limits and multi-leg option orders, I'd love if you could provide some code examples for this wiki as a lot of new users get tripped up with this part of the API. I use the API mostly for reading data and not making trades (and I'm also not a big trader ;), and so I have little experience with the TDA trading API.
+If you've used the client successfully with more complex orders e.g. stops and limits and multi-leg option orders, I'd love if you could provide some code examples for this wiki as a lot of new users get tripped up with this part of the API. I use the API mostly for reading data and not making simple automated market buy orders, and so I have little experience with more complex calls.
 
 ### Cancel an Order
 ```java
