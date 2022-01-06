@@ -25,9 +25,10 @@ props.setProperty("tda.token.refresh", "...");
 TdaClient client = new HttpTdaClient(props);
 ```
 
-**Note that you should not instantiate the HttpTdaClient more than once per context or app
-as each new instance will generate a new TDA OAuth token, and TDA will eventually blacklist or throttle your account.
-Be careful when using in Spring or other DI environments - ensure the instance is a Singleton. The client is thread safe so can be safely shared in multiple threads**
+Note that you should not instantiate the HttpTdaClient more than once per context or app
+as each new instance will generate a new TDA OAuth token, and TDA will eventually blacklist or throttle your account if you continue to create many instances (and thus tokens) within some unknown period time.
+
+Be expecially careful when using the client with Spring, Guice, or other DI frameworks i.e. ensure that your instance is a Singleton. The client is thread safe so can be safely shared in multiple threads.
 
 
 ## Getting the Main Account Id
