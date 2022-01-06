@@ -20,11 +20,12 @@ When generating the client token, in the first and only first GET request, you h
 I can see, e.g. the second POST request and when using the API itself, you do NOT use this _@AMER.OAUTHAP_ stuff. 
 
 
-1. 1st request - do it in the browser. You will get taken to a TDA Login page where you type in your user name and password. Sometimes you have to authenticate with a phone number, too, depending on your settings.
-
- If successful, it will send a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
-
+1. 1st request - do it in the browser (substituting your own client id in the parameter): 
 [https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP](https://auth.tdameritrade.com/auth?response_type=code&redirect_uri=http%3A%2F%2F127.0.0.1&client_id=DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C%40AMER.OAUTHAP)
+
+You will get taken to a TDA Login page where you type in your user name and password. Sometimes you have to authenticate with a phone number, too, depending on your settings.
+
+If successful, it will send a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
 
 Notice how we URL encoded the parameters? 
 
