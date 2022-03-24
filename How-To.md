@@ -26,16 +26,16 @@ TdaClient client = new HttpTdaClient(props);
 ```
 
 Note that you should not instantiate the HttpTdaClient more than once per context or app
-as each new instance will generate a new TDA OAuth token, and TDA will eventually blacklist or throttle your account if you continue to create many instances (and thus tokens) within some unknown period time.
+as each new instance will generate a new TDA OAuth token, and TDA will eventually blacklist or throttle your account if you continue to create many instances (and thus tokens) within some unknown period of time.
 
-Be expecially careful when using the client with Spring, Guice, or other DI frameworks i.e. ensure that your instance is a Singleton. The client is thread safe so can be safely shared in multiple threads.
+Be especially careful when using the client with Spring, Guice, or other DI frameworks i.e. ensure that your instance is a Singleton. The client is thread safe so can be safely shared in multiple threads.
 
 
-## Getting the Main Account Id
+## Getting the Main Account ID
 It's possible to have multiple _accounts_ under a single login and thus OAuth credentials. Normally, though,
 small time investors will probably have a single account id. Many calls require this account id as a parameter.
 
-You should verify that you do only have one account id, and if that's the case, you can get it and store it with the following call:
+You should verify that you do have only one account id, and if that's the case, you can get it and store it with the following call
 
 ```java
 List<SecuritiesAccount> accounts = client.getAccounts(false, false);
@@ -58,7 +58,7 @@ The TDA api allows fetching quotes for equities, mutual funds, futures, options,
 
 ```java
 List<String> symbols = Arrays.asList("VTSAX", "MSFT", "NOK/JPY", "$SPX.X", "MSFT_061821P65", "SPY");
-final List<Quote> quotes = client.fetchQuotes(stocks);
+final List<Quote> quotes = client.fetchQuotes(symbols);
 
 assertThat(quotes.get(0)).isInstanceOf(MutualFundQuote.class);
 assertThat(quotes.get(1)).isInstanceOf(EquityQuote.class);
