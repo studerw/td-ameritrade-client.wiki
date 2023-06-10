@@ -13,6 +13,9 @@ My own directions that I've successfully used a few times leverage Docker and Cu
 You need to have Docker running. Start a simple NGINX container on http localhost: `docker run --name mynginx1 -p 80:80 -d nginx`
 
 In your TDA Application settings, make sure your redirect URL is set to [http://127.0.0.1](http://127.0.0.1). Notice that this is NOT https.
+![tda_callback_url](https://github.com/studerw/td-ameritrade-client/assets/6321283/86f845cb-d5b1-4581-a3d3-6b9d47f5b0ef)
+
+
 
 You will have your client ID (sometimes referred to as _consumer key_) as something like: _DFTTFRYTNJQGV7BXYZTAARGH0ZMMA91C_.
 
