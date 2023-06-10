@@ -48,3 +48,5 @@ This will redirect back to your NGINX server running on localhost, and should co
 
 Every time you run this process successfully and generate a new refresh token, your old refresh token(s) are invalidated. So you can't just keep creating multiple new ones and expect them to all work concurrently. You will basically only have one token per app and redirect URL at a time (as far as I can tell).
 
+In order to test the refresh token you've generated, you could quickly run the [TDA Client Example](https://github.com/studerw/tda-client-example) with your token and _client ID_ set in the appropriate properties file.
+
