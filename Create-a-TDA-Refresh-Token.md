@@ -28,7 +28,9 @@ I can see, e.g. the second POST request and when using the API itself, you do NO
 
 You will get taken to a TDA Login page where you type in your user name and password. Sometimes you have to authenticate with a phone number, too, depending on your settings.
 
-If successful, it will send a redirect to localhost. Copy the _code_ parameter that you get back. You need it for the next request.
+If successful, it will send a redirect to localhost, which will fail. That is okay, because you only needed to obtain the _code_ query parameter that was appended to the url. Copy that _code_ parameter that you get back. You need it for the next request.
+
+![url_redirect](https://github.com/studerw/td-ameritrade-client/assets/6321283/f384d149-1a4a-4888-b16c-74dd3914d6f5)
 
 Notice how we URL encoded the parameters? 
 
